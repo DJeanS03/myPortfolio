@@ -6,6 +6,8 @@ import copartnersDesktop from "../assets/copartners-desktop.webp";
 import copartnersMobile from "../assets/copartners-mobile.webp";
 import verdesaberDesktop from "../assets/verdesaber-desktop.webp";
 import verdesaberMobile from "../assets/verdesaber-mobile.webp";
+import kubernpDesktop from "../assets/kubernp-desktop.webp";
+import kubernpMobile from "../assets/kubernp-mobile.webp";
 
 export type ProjectCopy = {
   name: string;
@@ -157,8 +159,8 @@ export const myProjects: Project[] = [
     id: 3,
     featured: true,
     tags: ["Python/Flask", "Kubernetes", "ContainerLab"],
-    photo:
-      "https://github.com/hackinsdn/dashboard/blob/main/doc/img/dashboard-tela-inicial.png?raw=true",
+    photo: kubernpDesktop,
+    photoMobile: kubernpMobile,
     link: "https://hackinsdn.ufba.br",
     translations: {
       en: {
@@ -168,6 +170,7 @@ export const myProjects: Project[] = [
           "Modules and libraries designed to reduce the complexity of using an RNP Kubernetes cluster, including a Digital Twin proof of concept with ContainerLab. I contributed to the ContainerLab module of the dashboard, with YAML validation, database persistence and role-based APIs.",
         role: "Research & software development",
         status: "Research project",
+        visualNote: "Dashboard from the project's public docs · mobile: public site",
       },
       pt: {
         name: "KubeRNP",
@@ -176,6 +179,7 @@ export const myProjects: Project[] = [
           "Módulos e bibliotecas para reduzir a complexidade de uso de um cluster Kubernetes da RNP, incluindo prova de conceito de Digital Twin com ContainerLab. Contribuí com o módulo de ContainerLab do dashboard, com validação de YAML, persistência em banco e APIs com controle de acesso por perfil.",
         role: "Pesquisa & desenvolvimento de software",
         status: "Projeto de pesquisa",
+        visualNote: "Dashboard da documentação pública · celular: site público",
       },
     },
   },
