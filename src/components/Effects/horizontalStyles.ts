@@ -5,6 +5,7 @@ export const HorizontalScrollContainer = styled.div`
 
   .track {
     display: grid;
+    grid-auto-rows: 1fr; /* abaixo de 901px: todos os cartões com a mesma altura */
     gap: 1.4rem;
     width: min(1180px, calc(100% - 3rem));
     margin-inline: auto;
@@ -26,6 +27,7 @@ export const HorizontalScrollContainer = styled.div`
     gap: 1.6rem;
     padding-inline: max(1.5rem, calc((100vw - 1180px) / 2)) 12vw;
     padding-top: 3rem;
+    align-items: stretch; /* todos os cartões com a altura do maior */
     will-change: transform;
   }
 

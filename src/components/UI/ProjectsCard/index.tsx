@@ -15,13 +15,24 @@ export function ProjectsCard({ myProjects, language, featured = false }: Project
   return (
     <ProjectsCardContainer $featured={featured} data-reveal>
       <article className="project-card" data-glow data-cursor={myProjects.link ? (language === "pt" ? "abrir" : "open") : ""}>
-        <div className={`project-visual ${myProjects.photo ? "has-image" : "is-abstract"}`}>
+        <div className={`project-visual ${myProjects.photo ? "has-image" : "is-abstract"}${myProjects.photoMobile ? " has-device" : ""}`}>
           {myProjects.photo ? (
-            <img
-              src={myProjects.photo}
-              alt={language === "pt" ? `Captura de tela do projeto ${t.name}` : `Screenshot of the ${t.name} project`}
-              loading="lazy"
-            />
+            <>
+              <img
+                src={myProjects.photo}
+                alt={language === "pt" ? `Captura de tela do projeto ${t.name}` : `Screenshot of the ${t.name} project`}
+                loading="lazy"
+              />
+              {myProjects.photoMobile && (
+                <img
+                  className="shot-mobile"
+                  src={myProjects.photoMobile}
+                  alt={language === "pt" ? `Versão mobile da página de ${t.name}` : `Mobile version of the ${t.name} page`}
+                  loading="lazy"
+                />
+              )}
+              {t.visualNote && <span className="visual-note">{t.visualNote}</span>}
+            </>
           ) : (
             // Sem captura pública: o espaço da imagem mostra fatos do projeto em texto,
             // sem simular uma interface.

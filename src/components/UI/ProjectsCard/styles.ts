@@ -1,7 +1,12 @@
 import styled from "styled-components";
 
 export const ProjectsCardContainer = styled.div<{ $featured: boolean }>`
+  display: flex;
+
   .project-card {
+    flex: 1 1 auto;
+    min-width: 0;
+    position: relative;
     display: grid;
     grid-template-columns: ${({ $featured }) => ($featured ? "minmax(0, 1.05fr) minmax(320px, .95fr)" : "1fr")};
     min-height: ${({ $featured }) => ($featured ? "430px" : "100%")};
@@ -34,6 +39,41 @@ export const ProjectsCardContainer = styled.div<{ $featured: boolean }>`
   }
 
   .project-card:hover .project-visual img { transform: scale(1.035); filter: saturate(1.06); }
+
+  /* No desktop a área é quase quadrada: ancora a captura à esquerda para preservar o título da página. */
+  .project-visual.has-device img:not(.shot-mobile) { object-position: left top; }
+
+  /* Composição desktop + celular: o celular fica sobreposto no canto inferior direito. */
+  .project-visual img.shot-mobile {
+    inset: auto;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+    height: 64%;
+    aspect-ratio: 390 / 844;
+    object-position: top center;
+    border-radius: 1rem;
+    border: 3px solid rgba(12,12,14,.92);
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    z-index: 1;
+  }
+  .project-card:hover .project-visual img.shot-mobile { transform: translateY(-4px); filter: none; }
+
+  .visual-note {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    max-width: 52%;
+    padding: .4rem .6rem;
+    border-radius: .6rem;
+    border: 1px solid rgba(255,255,255,.11);
+    background: rgba(12,12,14,.78);
+    backdrop-filter: blur(14px);
+    color: rgba(255,255,255,.88);
+    font-size: .68rem;
+    line-height: 1.35;
+  }
 
   .project-status {
     position: absolute;
@@ -138,8 +178,23 @@ export const ProjectsCardContainer = styled.div<{ $featured: boolean }>`
   .project-link i { font-size: 1.15rem; transform: rotate(45deg); transition: transform .25s ease; }
   .project-link:hover i { transform: rotate(45deg) translateY(-3px); }
 
+  /* Link esticado: o cartão inteiro abre o projeto, mas o texto "Abrir projeto" continua sendo o link acessível. */
+  .project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 1.4rem;
+  }
+  .project-link:focus-visible { outline: none; }
+  .project-link:focus-visible::after { outline: 2px solid ${({ theme }) => theme.colors.primaryColorLighter}; outline-offset: -3px; }
+
   @media (max-width: 860px) {
     .project-card { grid-template-columns: 1fr; }
-    .project-visual { min-height: ${({ $featured }) => ($featured ? "320px" : "220px")}; }
+    /* Opção A: a área da imagem segue a proporção da captura, sem cortar as laterais. */
+    .project-visual { min-height: 0; aspect-ratio: ${({ $featured }) => ($featured ? "16 / 10" : "16 / 9")}; }
+    .project-visual img { object-position: left top; }
+    .project-visual img.shot-mobile { object-position: top center; height: 66%; }
+    .visual-note { font-size: .62rem; max-width: 50%; }
   }
 `;
