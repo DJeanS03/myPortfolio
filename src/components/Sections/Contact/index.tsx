@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Language } from "../../../pages/Home";
 import { myTexts } from "../../../data/MyTexts";
+import { track } from "../../../analytics";
 import { SplitWords } from "../../Effects/SplitWords";
 import { ContactContainer } from "./styles";
 
@@ -39,9 +40,11 @@ export function Contact({ language }: ContactProps) {
 
       form.current.reset();
       setState("success");
+      track("contact_submit");
     } catch (error) {
       console.error("Erro ao enviar o email:", error);
       setState("error");
+      track("contact_error");
     }
   };
 

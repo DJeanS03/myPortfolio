@@ -10,6 +10,7 @@ import { Education } from "../../components/Sections/Education";
 import { Contact } from "../../components/Sections/Contact";
 import { ScrollButton } from "../../components/UI/ScrollButton";
 import { GlobalEffects } from "../../components/Effects/GlobalEffects";
+import { startAnalytics, track } from "../../analytics";
 import { MainContainer } from "./styles";
 
 export type Language = "en" | "pt";
@@ -26,6 +27,8 @@ export function Main() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => startAnalytics(), []);
 
   useEffect(() => {
     localStorage.setItem("language", language);
@@ -57,7 +60,7 @@ export function Main() {
       <Header
         Catch={scrolled}
         language={language}
-        onLanguageChange={setLanguage}
+        onLanguageChange={(next) => { track("language_change", { to: next }); setLanguage(next); }}
       />
       <ScrollButton />
       <Home language={language} />
