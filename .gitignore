@@ -24,3 +24,15 @@ dist-ssr
 *.sw?
 
 .env
+
+# Variáveis locais (o exemplo continua versionado)
+.env.*
+!.env.example
+
+# Vercel e cache de ferramentas
+.vercel
+*.tsbuildinfo
+
+# Perfil de navegador de automação e arquivos soltos
+.chrome-cdp/
+*.zip

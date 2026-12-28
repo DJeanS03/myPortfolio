@@ -1,4 +1,4 @@
-import imagem from "../../../assets/profile2.jpg";
+import imagem from "../../../assets/profile2.webp";
 import { myTexts } from "../../../data/MyTexts";
 import { Language } from "../../../pages/Home";
 import { Marquee } from "../../Effects/Marquee";
