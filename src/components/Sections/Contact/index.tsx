@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { Language } from "../../../pages/Home";
 import { myTexts } from "../../../data/MyTexts";
+import { track } from "../../../analytics";
+import { SplitWords } from "../../Effects/SplitWords";
 import { ContactContainer } from "./styles";
 
 interface ContactProps { language: Language; }
@@ -29,6 +30,7 @@ export function Contact({ language }: ContactProps) {
     setState("sending");
 
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.sendForm(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
@@ -38,9 +40,11 @@ export function Contact({ language }: ContactProps) {
 
       form.current.reset();
       setState("success");
+      track("contact_submit");
     } catch (error) {
       console.error("Erro ao enviar o email:", error);
       setState("error");
+      track("contact_error");
     }
   };
 
@@ -49,7 +53,7 @@ export function Contact({ language }: ContactProps) {
       <div className="container contact-layout">
         <div className="contact-copy" data-reveal>
           <span className="section-eyebrow">{t.eyebrow}</span>
-          <h2 className="section-title">{t.title}</h2>
+          <SplitWords className="section-title" text={t.title} accent={2} />
           <p className="section-intro">{t.intro}</p>
 
           <div className="contact-links">
