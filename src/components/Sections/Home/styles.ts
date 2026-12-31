@@ -159,6 +159,7 @@ export const HomeContainer = styled.section`
 
   .hero-right {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: end;
     gap: 1.4rem;
     animation: rise .8s ease-out 1.15s both;
@@ -243,6 +244,7 @@ export const HomeContainer = styled.section`
 
   .hero-socials {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.3rem;
   }
 

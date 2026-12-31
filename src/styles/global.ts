@@ -14,6 +14,7 @@ export const GlobalStyle = createGlobalStyle`
 
   body {
     min-width: 320px;
+    overflow-wrap: break-word;
     background:
       radial-gradient(circle at 82% 8%, rgba(4, 138, 191, .12), transparent 28rem),
       ${({ theme }) => theme.colors.bodyColor};
@@ -47,7 +48,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   .container {
-    width: min(1180px, calc(100% - 3rem));
+    width: min(1180px, calc(100% - min(3rem, 13vw)));
     margin-inline: auto;
   }
 
@@ -104,6 +105,14 @@ export const GlobalStyle = createGlobalStyle`
     .experience-heading .section-title,
     .contact-copy .section-title {
       font-size: clamp(2rem, 8vw, 3.4rem);
+    }
+
+    /* Com fonte do sistema ampliada, o mínimo em rem faz "Engenharia" passar
+       da tela; o teto em vw impede isso. */
+    .about-copy .section-title,
+    .experience-heading .section-title,
+    .contact-copy .section-title {
+      font-size: min(clamp(2rem, 8vw, 3.4rem), 9vw);
     }
   }
 
