@@ -34,7 +34,7 @@ export const HeaderContainer = styled.header`
   .brand { display: inline-flex; align-items: center; gap: .65rem; color: white; font-size: .86rem; font-weight: 600; }
   .brand img { width: 1.8rem; height: 1.8rem; }
 
-  .nav-list { display: flex; justify-content: center; align-items: center; gap: clamp(.6rem, 2vw, 1.6rem); }
+  .nav-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(.6rem, 2vw, 1.6rem); }
   .nav-list a {
     display: inline-flex;
     align-items: center;
@@ -82,7 +82,8 @@ export const HeaderContainer = styled.header`
       gap: .12rem;
       min-height: 44px;
       padding: .35rem .2rem;
-      font-size: .6rem;
+      /* Teto em vw: com fonte ampliada os rótulos se sobrepunham. */
+      font-size: min(.6rem, 2.9vw);
       line-height: 1.1;
       text-align: center;
       border-radius: 9999px;

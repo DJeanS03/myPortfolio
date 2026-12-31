@@ -28,9 +28,10 @@ export const ContactContainer = styled.section`
   .contact-links i { font-size: 1.1rem; }
 
   .contact-form {
+    grid-template-columns: minmax(0, 1fr);
     display: grid;
     gap: 1rem;
-    padding: clamp(1.4rem, 4vw, 2.3rem);
+    padding: clamp(min(1.4rem, 5vw), 4vw, 2.3rem);
     border: 1px solid rgba(255,255,255,.075);
     border-radius: 1.4rem;
     background: ${({ theme }) => theme.colors.containerColor};
@@ -101,11 +102,11 @@ export const ContactContainer = styled.section`
   }
 
   @media (max-width: 900px) {
-    .contact-layout { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: minmax(0, 1fr); }
     .contact-copy { position: static; }
   }
 
   @media (max-width: 620px) {
-    .field-row { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: minmax(0, 1fr); }
   }
 `;

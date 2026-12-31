@@ -14,7 +14,8 @@ export const SkilsContainer = styled.section`
   }
   .skill-group:nth-child(even) { padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.08); }
 
-  .skill-group-head { display: flex; gap: 1.1rem; }
+  .skill-group-head { display: flex; gap: min(1.1rem, 3vw); }
+  .skill-group-head > div { min-width: 0; }
   .skill-group-head > span { color: ${({ theme }) => theme.colors.primaryColorLighter}; font-size: .68rem; letter-spacing: .1em; padding-top: .3rem; }
   h3 { font-size: 1.4rem; letter-spacing: -.025em; }
   .skill-level {
@@ -60,7 +61,7 @@ export const SkilsContainer = styled.section`
   .skills-actions a { color: ${({ theme }) => theme.colors.primaryColorLighter}; }
 
   @media (max-width: 760px) {
-    .skills-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: minmax(0, 1fr); }
     .skill-group, .skill-group:nth-child(even) { padding: 1.6rem 0; border-left: 0; }
     .skills-actions { align-items: flex-start; flex-direction: column; }
   }

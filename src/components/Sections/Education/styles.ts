@@ -6,7 +6,7 @@ export const EducationContainer = styled.section`
 
   .education-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr .8fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr);
     border-top: 1px solid rgba(255,255,255,.08);
   }
 
@@ -34,7 +34,7 @@ export const EducationContainer = styled.section`
   }
 
   @media (max-width: 850px) {
-    .education-grid { grid-template-columns: 1fr; }
+    .education-grid { grid-template-columns: minmax(0, 1fr); }
     article, article + article { min-height: auto; padding: 1.6rem 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   }
 `;
