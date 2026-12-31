@@ -12,7 +12,7 @@ export const ServicesContainer = styled.section`
   }
 
   .experience-heading { position: sticky; top: 7rem; margin-bottom: 0; }
-  .timeline { position: relative; display: grid; }
+  .timeline { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 
   .timeline-rail {
     position: absolute;
@@ -35,7 +35,7 @@ export const ServicesContainer = styled.section`
   .timeline-item {
     position: relative;
     display: grid;
-    grid-template-columns: 2.2rem 1fr;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
     gap: 1.2rem;
     padding-bottom: 1.3rem;
   }
@@ -70,6 +70,7 @@ export const ServicesContainer = styled.section`
     justify-content: space-between;
     gap: 1.5rem;
   }
+  .timeline-topline > div { min-width: 0; max-width: 100%; }
 
   .company {
     color: ${({ theme }) => theme.colors.primaryColorLighter};
@@ -81,7 +82,7 @@ export const ServicesContainer = styled.section`
   }
 
   h3 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 600; letter-spacing: -.025em; }
-  .period { flex: 0 0 auto; color: ${({ theme }) => theme.colors.textLighter}; font-size: .78rem; }
+  .period { flex: 0 1 auto; color: ${({ theme }) => theme.colors.textLighter}; font-size: .78rem; }
 
   .experience-meta {
     display: flex;
@@ -112,12 +113,16 @@ export const ServicesContainer = styled.section`
   }
 
   @media (max-width: 900px) {
-    .experience-layout { grid-template-columns: 1fr; }
+    .experience-layout { grid-template-columns: minmax(0, 1fr); }
     .experience-heading { position: static; }
   }
 
   @media (max-width: 620px) {
     .timeline-topline { flex-direction: column; gap: .7rem; }
-    .timeline-card { padding: 1.2rem; }
+    .timeline-card { padding: min(1.2rem, 4vw); }
+    /* Com fonte ampliada, marcador e espaçamentos em rem espremiam o texto. */
+    .timeline-item { grid-template-columns: min(2.2rem, 10vw) minmax(0, 1fr); gap: min(1.2rem, 3.5vw); }
+    .timeline-marker { width: min(2.1rem, 9.5vw); height: min(2.1rem, 9.5vw); }
+    .timeline-rail { left: min(1.05rem, 4.75vw); }
   }
 `;

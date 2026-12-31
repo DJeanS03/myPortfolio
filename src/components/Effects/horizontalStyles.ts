@@ -5,9 +5,10 @@ export const HorizontalScrollContainer = styled.div`
 
   .track {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr; /* abaixo de 901px: todos os cartões com a mesma altura */
     gap: 1.4rem;
-    width: min(1180px, calc(100% - 3rem));
+    width: min(1180px, calc(100% - min(3rem, 13vw)));
     margin-inline: auto;
   }
 

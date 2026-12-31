@@ -36,9 +36,10 @@ export const ProjectsContainer = styled.section`
 
   .archive-hint { color: ${({ theme }) => theme.colors.textLighter}; font-size: .9rem; margin-bottom: 1rem; }
 
-  .archive-list { display: grid; gap: .5rem; }
+  .archive-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .archive-list a {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
     min-height: 44px;

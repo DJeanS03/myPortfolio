@@ -138,7 +138,7 @@ export const ProjectsCardContainer = styled.div<{ $featured: boolean }>`
     flex-direction: column;
     justify-content: space-between;
     gap: 1.35rem;
-    padding: ${({ $featured }) => ($featured ? "clamp(1.6rem, 4vw, 3.2rem)" : "1.4rem")};
+    padding: ${({ $featured }) => ($featured ? "clamp(min(1.6rem, 6vw), 4vw, 3.2rem)" : "min(1.4rem, 5vw)")};
   }
 
   .project-eyebrow {
@@ -190,7 +190,7 @@ export const ProjectsCardContainer = styled.div<{ $featured: boolean }>`
   .project-link:focus-visible::after { outline: 2px solid ${({ theme }) => theme.colors.primaryColorLighter}; outline-offset: -3px; }
 
   @media (max-width: 860px) {
-    .project-card { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: minmax(0, 1fr); }
     /* Opção A: a área da imagem segue a proporção da captura, sem cortar as laterais. */
     .project-visual { min-height: 0; aspect-ratio: ${({ $featured }) => ($featured ? "16 / 10" : "16 / 9")}; }
     .project-visual img { object-position: left top; }

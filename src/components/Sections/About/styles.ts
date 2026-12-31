@@ -40,11 +40,11 @@ export const AboutContainer = styled.section`
   }
 
   @media (max-width: 900px) {
-    .about-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: minmax(0, 1fr); }
     .about-copy { position: static; }
   }
 
   @media (max-width: 620px) {
-    .expertise-grid { grid-template-columns: 1fr; }
+    .expertise-grid { grid-template-columns: minmax(0, 1fr); }
   }
 `;
